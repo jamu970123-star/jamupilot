@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>JAMUPILOT</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="JAMUPILOT" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script>
+    // Tema automático según el modo del teléfono (la app nativa también avisa con __setTheme)
+    (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)'), forced = null;
+      function apply() {
+        var dark = forced ? forced === 'dark' : mq.matches;
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#0b0b0b' : '#ffffff';
+      }
+      window.__setTheme = function (mode) { forced = mode; apply(); };
+      mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
+      apply();
+    })();
+  </script>
+  <style>#intro{z-index:100;background:#fff;flex-direction:column;justify-content:center;align-items:center;font-family:Inter Variable,Inter,system-ui,Roboto,sans-serif;transition:opacity .5s,transform .5s cubic-bezier(.4,0,.2,1);display:flex;position:fixed;inset:0;overflow:hidden}#intro.out{opacity:0;pointer-events:none;transform:scale(1.08)}#intro .aura{filter:blur(80px);opacity:0;background:conic-gradient(#7c3aed,#2563eb,#06b6d4,#f43f5e,#f59e0b,#7c3aed);border-radius:50%;width:560px;height:560px;margin:-320px 0 0 -280px;animation:1.6s ease-out .35s forwards aura,8s linear infinite spin;position:absolute;top:50%;left:50%}#intro .stage{flex-direction:column;align-items:center;animation:.8s cubic-bezier(.2,.8,.2,1) 1.45s both lift;display:flex;position:relative}#intro .icon{background:linear-gradient(135deg,#7c3aed,#2563eb 45%,#06b6d4 75%,#7c3aed) 0 0/260% 260%;border-radius:50%;width:128px;height:128px;animation:.95s cubic-bezier(.34,1.45,.6,1) 50ms forwards pop,.6s .55s forwards morph,4s ease-in-out 1s infinite alternate flow;position:relative;overflow:hidden;transform:scale(0)rotate(-200deg);box-shadow:0 22px 50px -12px #2563eb8c,0 0 #7c3aed00}#intro .icon:after{content:"";background:linear-gradient(110deg,#0000 38%,#ffffff8c 50%,#0000 62%);animation:.9s ease-in-out 1.75s forwards glint;position:absolute;inset:-20%;transform:translate(-120%)}#intro .icon svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}#intro .jl{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1.6px;stroke-dasharray:100;stroke-dashoffset:100px;stroke-linejoin:round;animation:.7s cubic-bezier(.65,0,.35,1) .6s forwards jdraw,.35s 1.15s forwards jfill}#intro .dot{z-index:2;opacity:0;background:linear-gradient(135deg,#f43f5e,#f59e0b);border-radius:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;animation:.55s cubic-bezier(.5,0,.75,0) 1.2s forwards drop,.45s ease-out 1.75s squash;position:absolute;top:32px;left:calc(50% + 29.4px);transform:translateY(-160px)}#intro .ripple{opacity:0;border:2px solid #f59e0b;border-radius:50%;width:12px;height:12px;margin:-6px 0 0 -6px;animation:.9s ease-out 1.75s forwards ripple;position:absolute;top:32px;left:calc(50% + 29.4px)}#intro .ripple.b{border-color:#f43f5e;animation-delay:1.9s}#intro .p{background:var(--c);opacity:0;border-radius:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;animation:.9s cubic-bezier(.2,.8,.3,1) 1.75s forwards burst;position:absolute;top:32px;left:calc(50% + 29.4px)}#intro .word{letter-spacing:.14em;margin-top:26px;font-size:31px;line-height:1;display:flex}#intro .word i{opacity:0;color:var(--c);font-style:normal;animation:.6s cubic-bezier(.34,1.56,.64,1) forwards letter;display:inline-block;transform:translateY(22px)scale(.6)}#intro .word .b{font-weight:800}#intro .word .l{font-weight:300}#intro .tag{letter-spacing:.04em;color:#8a8a8a;opacity:0;margin-top:16px;font-size:13px;animation:.6s 2.45s forwards fadeup}@keyframes aura{0%{opacity:0;transform:scale(.3)}55%{opacity:.32}to{opacity:.17;transform:scale(1)}}@keyframes spin{to{rotate:360deg}}@keyframes pop{to{transform:scale(1)rotate(0)}}@keyframes morph{to{border-radius:30px}}@keyframes flow{0%{background-position:0 0}to{background-position:100% 100%}}@keyframes glint{to{transform:translate(120%)}}@keyframes jdraw{to{stroke-dashoffset:0}}@keyframes jfill{to{fill-opacity:1;stroke-opacity:0}}@keyframes drop{0%{opacity:1;transform:translateY(-160px)}to{opacity:1;transform:none}}@keyframes squash{0%{transform:scale(1.6,.55)}40%{transform:scale(.85,1.2)}to{transform:none}}@keyframes ripple{0%{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(7)}}@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1)}to{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(.3)}}@keyframes letter{to{opacity:1;transform:none}}@keyframes lift{0%{transform:translateY(48px)}to{transform:none}}@keyframes fadeup{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}html.dark,html.dark body,html.dark #intro{background:#0b0b0b}html.dark #intro .aura{animation-name:auraDark,spin}@keyframes auraDark{0%{opacity:0;transform:scale(.3)}55%{opacity:.42}to{opacity:.26;transform:scale(1)}}html.dark #intro .tag{color:#8e8e8e}@media (prefers-reduced-motion:reduce){#intro *,#intro :after,#intro .stage{animation-duration:10ms!important;animation-iteration-count:1!important;animation-delay:0s!important}}</style>
+  <script type="module" crossorigin src="./assets/index-BJlEGejD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D0TbLky3.css">
+</head>
+<body>
+  <div id="intro" aria-hidden="true">
+    <div class="aura"></div>
+    <div class="stage">
+      <div class="icon">
+        <svg viewBox="0 0 100 100"><path class="jl" pathLength="100" d="M49.07 73.66Q40.90 73.66 36.32 69.56Q31.74 65.46 31.74 57.86L31.74 54.87L43.46 54.87L43.46 58.06Q43.46 61.21 44.95 62.81Q46.45 64.40 49.07 64.40Q51.69 64.40 53.17 62.81Q54.65 61.21 54.65 57.99L54.65 23.53L66.20 23.53L66.20 57.79Q66.20 65.43 61.69 69.55Q57.17 73.66 49.07 73.66"/></svg>
+      </div>
+      <span class="dot"></span>
+      <span class="ripple"></span><span class="ripple b"></span><span class="p" style="--a:10deg;--r:48px;--c:#7C3AED"></span><span class="p" style="--a:46deg;--r:62px;--c:#2563EB"></span><span class="p" style="--a:82deg;--r:76px;--c:#06B6D4"></span><span class="p" style="--a:118deg;--r:48px;--c:#F43F5E"></span><span class="p" style="--a:154deg;--r:62px;--c:#F59E0B"></span><span class="p" style="--a:190deg;--r:76px;--c:#7C3AED"></span><span class="p" style="--a:226deg;--r:48px;--c:#2563EB"></span><span class="p" style="--a:262deg;--r:62px;--c:#06B6D4"></span><span class="p" style="--a:298deg;--r:76px;--c:#F43F5E"></span><span class="p" style="--a:334deg;--r:48px;--c:#F59E0B"></span>
+      <div class="word"><i class="b" style="--c:#7C3AED;animation-delay:1.55s">J</i><i class="b" style="--c:#5B45EB;animation-delay:1.61s">A</i><i class="b" style="--c:#3A55EA;animation-delay:1.67s">M</i><i class="b" style="--c:#2563EB;animation-delay:1.73s">U</i><i class="l" style="--c:#1A7FE4;animation-delay:1.79s">P</i><i class="l" style="--c:#0E9CDB;animation-delay:1.85s">I</i><i class="l" style="--c:#06B6D4;animation-delay:1.91s">L</i><i class="l" style="--c:#B65AA0;animation-delay:1.97s">O</i><i class="l" style="--c:#F43F5E;animation-delay:2.03s">T</i></div>
+      <div class="tag" id="introTag">Lee, busca y edita tus archivos</div>
+      <script>
+        (function () {
+          var s = localStorage.getItem('jamupilot.lang') || 'auto';
+          var l = s !== 'auto' ? s : ((navigator.language || 'en').toLowerCase().slice(0, 2));
+          var m = { es: 'Lee, busca y edita tus archivos', pt: 'Leia, busque e edite seus arquivos' };
+          document.getElementById('introTag').textContent = m[l] || 'Read, search and edit your files';
+        })();
+      </script>
+    </div>
+  </div>
+  <script>window.__introStart = performance.now();</script>
+  <div id="app">
+    <header id="topbar">
+      <button id="btnBack" class="iconbtn hidden" aria-label="Volver"></button>
+      <h1 id="title"></h1>
+      <div id="topActions"></div>
+    </header>
+    <main id="screen"></main>
+    <nav id="tabs">
+      <button data-tab="biblioteca" class="active"><span class="pill" data-i="folder"></span><span data-t="tabFiles">Archivos</span></button>
+      <button data-tab="buscar"><span class="pill" data-i="search"></span><span data-t="tabSearch">Buscar</span></button>
+      <button data-tab="ajustes"><span class="pill" data-i="settings"></span><span data-t="tabSettings">Ajustes</span></button>
+    </nav>
+  </div>
+  <input type="file" id="filePicker" multiple hidden />
+  <div id="toast" class="hidden"></div>
+</body>
+</html>
